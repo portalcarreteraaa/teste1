@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARRETERA — Portal Premium do Automobilismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================
+     RESET & BASE
+     ============================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-primary: #0E0E10;
+    --bg-secondary: #141417;
+    --bg-card: #1A1A1E;
+    --bg-card-hover: #202025;
+    --border: rgba(255,255,255,0.06);
+    --border-strong: rgba(255,255,255,0.12);
+    --text-primary: #F5F5F7;
+    --text-secondary: #A8A8AE;
+    --text-muted: #6B6B70;
+    --accent: #E10600;
+    --accent-bright: #FF1E0A;
+    --accent-deep: #B30500;
+    --accent-amber: #FFB300;
+    --transition: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Subtle grain over background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    z-index: 9999;
+    mix-blend-mode: overlay;
+  }
+
+  /* ============================
+     HEADER / NAV
+     ============================ */
+  .top-strip {
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-deep) 0%, var(--accent) 35%, var(--accent-bright) 65%, var(--accent) 100%);
+    position: relative;
+    z-index: 99;
+    box-shadow: 0 0 20px rgba(225, 6, 0, 0.4);
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(14, 14, 16, 0.65);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s var(--transition), border-color 0.4s var(--transition);
+  }
+  .header.scrolled {
+    background: rgba(10, 10, 12, 0.92);
+    border-bottom-color: var(--border-strong);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 64px;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.14em;
+    color: var(--text-primary);
+    line-height: 1;
+    text-decoration: none;
+    transition: opacity 0.25s var(--transition);
+  }
+  .brand:hover { opacity: 0.85; }
+  .brand-mark {
+    width: 30px; height: 26px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(225, 6, 0, 0.45));
+  }
+  .brand-mark .bar { fill: var(--accent); }
+  .brand-mark .bar-2 { fill: var(--accent); opacity: 0.6; }
+  .brand-mark .bar-3 { fill: var(--accent); opacity: 0.3; }
+  .brand-text {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(180deg, #FFFFFF 0%, #C9C9CE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-bottom: 2px;
+  }
+  .brand-text b {
+    -webkit-text-fill-color: var(--accent-bright);
+    color: var(--accent-bright);
+    font-weight: 400;
+    text-shadow: 0 0 16px rgba(255, 30, 10, 0.4);
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav-links a {
+    position: relative;
+    display: block;
+    padding: 0.55rem 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    transition: color 0.25s var(--transition);
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.35rem;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--transition);
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-links a:hover::after,
+  .nav-links a.active::after { transform: scaleX(1); }
+  .nav-links a.active { color: var(--text-primary); }
+
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .icon-btn {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.25s var(--transition);
+  }
+  .icon-btn:hover { color: var(--text-primary); border-color: var(--accent); background: rgba(225,6,0,0.08); }
+  @keyframes pulseDot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .menu-toggle { display: none; }
+
+  /* ============================
+     HERO
+     ============================ */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: clamp(560px, 88vh, 880px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    transform: scale(1.06);
+    animation: heroZoom 14s ease-out forwards;
+    z-index: 0;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1.18); }
+    to   { transform: scale(1.04); }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(14,14,16,0.55) 0%, rgba(14,14,16,0.25) 35%, rgba(14,14,16,0.85) 80%, var(--bg-primary) 100%),
+      radial-gradient(120% 70% at 80% 20%, rgba(225,6,0,0.18) 0%, rgba(0,0,0,0) 60%);
+    z-index: 1;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    z-index: 1;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: rise 0.9s 0.2s var(--transition) forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 56px; height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 7.5vw, 6.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    max-width: 1000px;
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: rise 1s 0.35s var(--transition) forwards;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent-bright);
+    text-shadow: 0 0 30px rgba(255,30,10,0.35);
+  }
+  .hero-desc {
+    max-width: 620px;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: rise 1s 0.5s var(--transition) forwards;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 1.6rem;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: rise 1s 0.65s var(--transition) forwards;
+  }
+  .btn-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.6rem;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+    transition: background 0.25s var(--transition), transform 0.25s var(--transition);
+  }
+  .btn-read:hover { background: var(--accent-bright); transform: translateX(4px); }
+  .btn-read svg { width: 16px; height: 16px; transition: transform 0.3s var(--transition); }
+  .btn-read:hover svg { transform: translateX(4px); }
+
+  .hero-meta-info {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hero-meta-info .pipe { width: 1px; height: 14px; background: var(--border-strong); }
+
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    opacity: 0;
+    animation: rise 1s 1s var(--transition) forwards;
+  }
+  .scroll-indicator .line {
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, var(--accent) 0%, transparent 100%);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ============================
+     TICKER
+     ============================ */
+  .ticker-bar {
+    background: linear-gradient(90deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    height: 48px;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-label {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 0 1.4rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+    padding-right: 2.2rem;
+  }
+  .ticker-label::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: #fff;
+    border-radius: 999px;
+    animation: pulseDot 1.4s infinite;
+  }
+  .ticker-wrap { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent 0, black 4%, black 96%, transparent 100%); }
+  .ticker {
+    display: flex;
+    gap: 3rem;
+    animation: ticker 50s linear infinite;
+    white-space: nowrap;
+    padding-left: 1rem;
+  }
+  .ticker:hover { animation-play-state: paused; }
+  .ticker span.t-item {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .ticker span.t-item::before {
+    content: '◢';
+    color: var(--accent);
+    font-size: 0.65rem;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ============================
+     CONTAINER
+     ============================ */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ============================
+     SECTION HEADER
+     ============================ */
+  .section {
+    padding: 5rem 0 2rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 80px; height: 2px;
+    background: var(--accent);
+  }
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 0.6rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 28px; height: 2px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .section-link {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s var(--transition), gap 0.2s var(--transition);
+    white-space: nowrap;
+  }
+  .section-link:hover { color: var(--accent-bright); gap: 0.9rem; }
+
+  /* ============================
+     LAYOUT GRID (main + side)
+     ============================ */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 3rem;
+  }
+  @media (max-width: 1000px) {
+    .main-grid { grid-template-columns: 1fr; gap: 4rem; }
+  }
+
+  /* ============================
+     CARD BASE
+     ============================ */
+  .card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.45s var(--transition), border-color 0.3s, box-shadow 0.45s var(--transition);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(225,6,0,0.15);
+    transform: translateY(-4px);
+  }
+  .card-image {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 30% 30%, rgba(225,6,0,0.18) 0%, transparent 60%),
+      radial-gradient(120% 80% at 80% 80%, rgba(255,179,0,0.08) 0%, transparent 60%),
+      linear-gradient(135deg, #1A1A1E 0%, #0a0a0c 100%);
+  }
+  .card-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, rgba(225,6,0,0.5), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 14px);
+    opacity: 0.6;
+    z-index: 0;
+  }
+  /* Stock Car silhouette fallback (shown if image fails) */
+  .card-image::after {
+    content: '';
+    position: absolute;
+    left: 50%; bottom: 12%;
+    width: 70%; height: 38%;
+    transform: translateX(-50%);
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E10600' stop-opacity='0.9'/%3E%3Cstop offset='1' stop-color='%23B30500' stop-opacity='0.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M30 150 L90 110 Q140 80 220 78 L380 78 Q450 80 500 100 L560 130 L580 150 L580 168 L40 168 Z'/%3E%3Cpath d='M150 78 L200 50 L350 50 L420 78 Z' opacity='0.7'/%3E%3C/g%3E%3Cg fill='%23111' stroke='%23E10600' stroke-width='3'%3E%3Ccircle cx='150' cy='168' r='22'/%3E%3Ccircle cx='450' cy='168' r='22'/%3E%3C/g%3E%3Cg fill='%23E10600' opacity='0.6'%3E%3Crect x='0' y='185' width='60' height='3'/%3E%3Crect x='80' y='185' width='100' height='3'/%3E%3Crect x='200' y='185' width='180' height='3'/%3E%3Crect x='400' y='185' width='90' height='3'/%3E%3Crect x='510' y='185' width='90' height='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+    opacity: 0.18;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .card-image img:not([src=""]) ~ * { /* hide decoration once image loads */ }
+  /* When img is hidden by onerror, the fallback is more visible */
+  .card-image:has(img[style*="display: none"])::after,
+  .card-image:has(img[style*="display:none"])::after { opacity: 0.55; }
+  .card-image img {
+    position: relative;
+    z-index: 1;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--transition), filter 0.5s var(--transition);
+    filter: saturate(1.05) contrast(1.05);
+  }
+  .card:hover .card-image img {
+    transform: scale(1.07);
+    filter: saturate(1.15) contrast(1.1) brightness(1.05);
+  }
+  .card-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+  }
+
+  .tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+    padding: 0.35rem 0.8rem 0.32rem;
+    background: var(--accent);
+    backdrop-filter: blur(8px);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    padding-right: 1.2rem;
+  }
+  .tag.box      { background: #1A1A1E; border: 1px solid rgba(255,255,255,0.18); }
+  .tag.industria { background: linear-gradient(135deg, #FFB300, #FF7A00); color: #0E0E10; }
+  .tag.radar    { background: linear-gradient(135deg, #00B894, #019874); }
+
+  /* ============================
+     FEATURED CARD
+     ============================ */
+  .featured {
+    margin-bottom: 3rem;
+  }
+  .featured .card-image { aspect-ratio: 16/9; max-height: 520px; }
+  .featured .card-image img { object-position: center 62%; }
+  .featured .card-body {
+    padding: 2rem 2rem 2.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .featured h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    transition: color 0.3s var(--transition);
+  }
+  .featured:hover h2 { color: var(--accent-bright); }
+  .featured p {
+    color: var(--text-secondary);
+    max-width: 720px;
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .meta .dot-sep { width: 4px; height: 4px; background: var(--text-muted); border-radius: 999px; }
+  .meta .author { color: var(--text-secondary); }
+
+  /* ============================
+     NEWS GRID
+     ============================ */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 640px) {
+    .news-grid { grid-template-columns: 1fr; }
+  }
+  .news-card .card-image { aspect-ratio: 16/10; }
+  .news-card .card-body { padding: 1.4rem 1.4rem 1.5rem; }
+  .news-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin: 0.6rem 0 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    transition: color 0.3s var(--transition);
+  }
+  .news-card:hover h3 { color: var(--accent-bright); }
+  .news-card p { color: var(--text-secondary); font-size: 0.92rem; }
+
+  /* ============================
+     RADAR LIST
+     ============================ */
+  .radar-list { display: flex; flex-direction: column; gap: 0.9rem; }
+  .radar-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 1.2rem;
+    align-items: stretch;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s var(--transition);
+  }
+  .radar-item:hover {
+    border-color: var(--border-strong);
+    transform: translateX(6px);
+    box-shadow: -6px 0 0 0 var(--accent), 0 12px 36px -10px rgba(0,0,0,0.6);
+  }
+  .radar-item .card-image { aspect-ratio: 4/3; }
+  .radar-item .body { padding: 1rem 1.2rem 1rem 0; display: flex; flex-direction: column; justify-content: center; }
+  .radar-item h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin: 0.5rem 0 0.5rem;
+    transition: color 0.3s var(--transition);
+  }
+  .radar-item:hover h4 { color: var(--accent-bright); }
+  .radar-item .meta { font-size: 0.72rem; }
+  .radar-item .tag { position: static; align-self: flex-start; }
+  @media (max-width: 540px) {
+    .radar-item { grid-template-columns: 110px 1fr; gap: 0.9rem; }
+    .radar-item .body { padding: 0.7rem 0.9rem 0.7rem 0; }
+    .radar-item h4 { font-size: 1.05rem; }
+  }
+
+  /* ============================
+     SIDEBAR
+     ============================ */
+  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+  @media (min-width: 1001px) {
+    .sidebar { position: sticky; top: 88px; align-self: start; }
+  }
+  .widget {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .widget::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 3px;
+    background: var(--accent);
+  }
+  .widget-header {
+    padding: 1.4rem 1.4rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .widget-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+  .widget-title .ico {
+    color: var(--accent);
+    margin-right: 0.4rem;
+  }
+  .widget-body { padding: 1rem 1.4rem 1.4rem; }
+
+  /* Standings */
+  .standings { display: flex; flex-direction: column; }
+  .standings-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    column-gap: 1.1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.25s var(--transition);
+  }
+  .standings-row:last-child { border-bottom: none; }
+  .standings-row:hover { background: rgba(225,6,0,0.04); }
+  .standings-row .pos {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .standings-row.leader .pos { color: var(--accent-bright); }
+  .standings-row .info { min-width: 0; }
+  .standings-row .driver {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .standings-row .team {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    display: block;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .standings-row .score { text-align: right; line-height: 1; }
+  .standings-row .pts {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.55rem;
+    color: var(--text-primary);
+    letter-spacing: 0.04em;
+    display: block;
+  }
+  .standings-row.leader .pts { color: var(--accent-bright); }
+  .standings-row .gap {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* Agenda */
+  .agenda { display: flex; flex-direction: column; gap: 1rem; }
+  .agenda-row {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.4rem 0;
+    cursor: pointer;
+    transition: transform 0.25s var(--transition);
+  }
+  .agenda-row:hover { transform: translateX(4px); }
+  .agenda-row + .agenda-row { border-top: 1px solid var(--border); padding-top: 1rem; }
+  .agenda-date {
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, #0a0a0c 100%);
+    border: 1px solid var(--border-strong);
+    text-align: center;
+    padding: 0.6rem 0.4rem;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .agenda-date::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .agenda-date .day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--text-primary);
+    display: block;
+  }
+  .agenda-date .mon {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    color: var(--accent-bright);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+  }
+  .agenda-info .race {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+  }
+  .agenda-info .circuit {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .agenda-arrow {
+    color: var(--text-muted);
+    transition: color 0.25s, transform 0.25s var(--transition);
+  }
+  .agenda-row:hover .agenda-arrow { color: var(--accent-bright); transform: translateX(4px); }
+
+  /* Newsletter */
+  .newsletter {
+    position: relative;
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgba(225,6,0,0.18) 0%, transparent 60%),
+      linear-gradient(135deg, #1A0506 0%, #0E0E10 100%);
+    border: 1px solid rgba(225,6,0,0.35);
+    overflow: hidden;
+  }
+  .newsletter::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -30%;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(225,6,0,0.2), transparent 70%);
+    pointer-events: none;
+  }
+  .newsletter::before {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-amber) 100%);
+    width: 100%;
+  }
+  .newsletter .widget-title { font-size: 1.7rem; }
+  .newsletter .widget-body p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-bottom: 1.2rem;
+  }
+  .newsletter input {
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.7rem;
+    outline: none;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .newsletter input::placeholder { color: var(--text-muted); }
+  .newsletter input:focus { border-color: var(--accent); background: rgba(0,0,0,0.6); }
+  .newsletter button {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.8rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s, letter-spacing 0.3s var(--transition);
+  }
+  .newsletter button:hover { background: var(--accent-bright); letter-spacing: 0.26em; }
+
+  /* ============================
+     FOOTER
+     ============================ */
+  footer {
+    margin-top: 5rem;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, #060607 100%);
+    border-top: 1px solid var(--border);
+    padding: 4rem 0 0;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 800px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+  .footer-brand .brand { margin-bottom: 1rem; }
+  .footer-brand p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    max-width: 320px;
+    margin-bottom: 1.4rem;
+  }
+  .socials { display: flex; gap: 0.6rem; }
+  .footer-col h5 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col a {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    transition: color 0.25s, padding-left 0.25s var(--transition);
+    display: inline-block;
+  }
+  .footer-col a:hover { color: var(--accent-bright); padding-left: 6px; }
+
+  .footer-bottom {
+    padding: 1.6rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .footer-bottom strong { color: var(--accent-bright); }
+
+  /* ============================
+     REVEAL ON SCROLL
+     ============================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s var(--transition), transform 0.9s var(--transition);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============================
+     RESPONSIVE: NAV
+     ============================ */
+  @media (max-width: 880px) {
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 1rem 1.5rem; background: rgba(10,10,12,0.97); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border-strong); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 0.9rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .nav-links a::after { display: none; }
+    .menu-toggle { display: grid; }
+  }
+  @media (max-width: 540px) {
+    .header-inner { padding: 0 1rem; }
+    .container { padding: 0 1rem; }
+    .hero-content { padding: 0 1rem 4rem; }
+    .featured .card-body { padding: 1.4rem 1.2rem 1.6rem; }
+    .news-card .card-body { padding: 1.1rem; }
+    .section { padding: 3.5rem 0 1.5rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="top-strip"></div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="brand" aria-label="Carretera">
+      <svg class="brand-mark" viewBox="0 0 30 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon class="bar" points="0,26 7,0 13,0 6,26"/>
+        <polygon class="bar-2" points="11,26 18,0 22,0 15,26"/>
+        <polygon class="bar-3" points="20,26 27,0 30,0 23,26"/>
+      </svg>
+      <span class="brand-text">CARR<b>E</b>TERA</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Pista</a></li>
+      <li><a href="#">Box</a></li>
+      <li><a href="#">Indústria</a></li>
+      <li><a href="#">Radar</a></li>
+      <li><a href="#">Galeria</a></li>
+    </ul>
+    <div class="header-cta">
+      <button class="icon-btn" aria-label="Buscar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" aria-label="Menu" id="menuToggle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=85" alt="Carro de corrida" onerror="this.style.display='none'">
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Capa · Pista · Edição #248</div>
+    <h1 class="hero-title">Stock Car abre temporada com <em>recorde</em> de inscrições em 2026</h1>
+    <p class="hero-desc">Mais de 40 pilotos confirmados, novo regulamento técnico e duas equipes inéditas no grid. A categoria mais competitiva do Brasil entra em uma nova era — e a disputa começa em Goiânia.</p>
+    <div class="hero-meta">
+      <button class="btn-read">
+        Ler matéria completa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+      <div class="hero-meta-info">
+        <span>08 Mai · 2026</span>
+        <span class="pipe"></span>
+        <span>Por Marina Cordeiro</span>
+        <span class="pipe"></span>
+        <span>6 min de leitura</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">Últimas</div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="t-item">Rubens Barrichello anuncia retorno ao automobilismo</span>
+      <span class="t-item">Novo regulamento da F-Inter entra em vigor na etapa de Goiânia</span>
+      <span class="t-item">Montadora nacional investe R$ 2 bi em eletrificação das categorias</span>
+      <span class="t-item">Cascavel recebe etapa dupla da Copa HB20 em julho</span>
+      <span class="t-item">Piloto gaúcho fecha acordo com equipe para temporada completa</span>
+      <span class="t-item">Pirelli lança composto exclusivo para pistas brasileiras</span>
+      <span class="t-item">Rubens Barrichello anuncia retorno ao automobilismo</span>
+      <span class="t-item">Novo regulamento da F-Inter entra em vigor na etapa de Goiânia</span>
+      <span class="t-item">Montadora nacional investe R$ 2 bi em eletrificação das categorias</span>
+      <span class="t-item">Cascavel recebe etapa dupla da Copa HB20 em julho</span>
+      <span class="t-item">Piloto gaúcho fecha acordo com equipe para temporada completa</span>
+      <span class="t-item">Pirelli lança composto exclusivo para pistas brasileiras</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <section class="section">
+    <div class="main-grid">
+      <!-- MAIN COLUMN -->
+      <main>
+        <!-- FEATURED -->
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Em destaque</div>
+            <h2 class="section-title">Manchete da semana</h2>
+          </div>
+          <a class="section-link" href="#">Ver tudo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <article class="card featured reveal">
+          <div class="card-image">
+            <span class="tag box">Box</span>
+            <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1600&q=85" alt="Equipe Toyoda" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="card-body">
+            <h2>Toyoda revela estratégia técnica que pode mudar a Stock Car para sempre</h2>
+            <p>Engenheiros da equipe trabalharam por oito meses num sistema de gerenciamento térmico inédito no Brasil. A novidade promete mais consistência nas corridas longas e menos degradação de pneus — e já começa a forçar uma corrida tecnológica entre as principais montadoras do grid.</p>
+            <div class="meta">
+              <span class="author">Por Caio Reis</span>
+              <span class="dot-sep"></span>
+              <span>2h atrás</span>
+              <span class="dot-sep"></span>
+              <span>4 min de leitura</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- NEWS GRID -->
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">Cobertura</div>
+            <h2 class="section-title">Mais notícias</h2>
+          </div>
+          <a class="section-link" href="#">Arquivo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="news-grid">
+          <article class="card news-card reveal">
+            <div class="card-image">
+              <span class="tag">Pista</span>
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85" alt="Pista de corrida" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body">
+              <h3>Interlagos confirma data para as 500 Milhas de 2026</h3>
+              <p>Organização divulga calendário oficial com novidades no formato de prova e premiação inédita.</p>
+              <div class="meta" style="margin-top:1rem">
+                <span>Hoje</span>
+                <span class="dot-sep"></span>
+                <span>3 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-card reveal">
+            <div class="card-image">
+              <span class="tag industria">Indústria</span>
+              <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1000&q=85" alt="Carro de corrida" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body">
+              <h3>Pirelli lança composto desenvolvido para pistas brasileiras</h3>
+              <p>Tecnologia testada em Goiânia e Curitiba chega à competição na segunda metade do ano.</p>
+              <div class="meta" style="margin-top:1rem">
+                <span>Ontem</span>
+                <span class="dot-sep"></span>
+                <span>5 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-card reveal">
+            <div class="card-image">
+              <span class="tag box">Box</span>
+              <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=1000&q=85" alt="Mecânica" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body">
+              <h3>Os bastidores da preparação dos carros entre etapas</h3>
+              <p>Mecânicos das principais equipes mostram a rotina de 18 horas que define o resultado da corrida.</p>
+              <div class="meta" style="margin-top:1rem">
+                <span>2 dias</span>
+                <span class="dot-sep"></span>
+                <span>7 min</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card news-card reveal">
+            <div class="card-image">
+              <span class="tag radar">Radar</span>
+              <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1000&q=85" alt="Copa Clio" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="card-body">
+              <h3>Copa Clio anuncia expansão para mais cinco cidades em 2026</h3>
+              <p>Categoria de entrada cresce em ritmo recorde e atrai novos pilotos do interior do país.</p>
+              <div class="meta" style="margin-top:1rem">
+                <span>2 dias</span>
+                <span class="dot-sep"></span>
+                <span>4 min</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- RADAR -->
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">No radar</div>
+            <h2 class="section-title">Lendo agora</h2>
+          </div>
+          <a class="section-link" href="#">Mais radar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="radar-list">
+          <article class="radar-item reveal">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=85" alt="Chevrolet" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="body">
+              <span class="tag industria">Indústria</span>
+              <h4>Chevrolet anuncia parceria técnica com a federação de automobilismo</h4>
+              <div class="meta">
+                <span>Ontem</span>
+                <span class="dot-sep"></span>
+                <span>3 min de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="radar-item reveal">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=85" alt="Goiânia" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="body">
+              <span class="tag">Pista</span>
+              <h4>Goiânia recebe ajustes na curva 6 antes da etapa de junho</h4>
+              <div class="meta">
+                <span>Há 6h</span>
+                <span class="dot-sep"></span>
+                <span>2 min de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="radar-item reveal">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=85" alt="Hypercar" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="body">
+              <span class="tag radar">Radar</span>
+              <h4>Hypercar nacional faz primeira aparição pública em São Paulo</h4>
+              <div class="meta">
+                <span>Há 9h</span>
+                <span class="dot-sep"></span>
+                <span>5 min de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="radar-item reveal">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&q=85" alt="Eletrificação" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="body">
+              <span class="tag industria">Indústria</span>
+              <h4>Montadora nacional investe R$ 2 bi em eletrificação das categorias</h4>
+              <div class="meta">
+                <span>2 dias</span>
+                <span class="dot-sep"></span>
+                <span>6 min de leitura</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="widget reveal">
+          <div class="widget-header">
+            <div class="widget-title"><span class="ico">▲</span> Classificação</div>
+          </div>
+          <div class="widget-body">
+            <div class="standings">
+              <div class="standings-row leader">
+                <span class="pos">01</span>
+                <div class="info">
+                  <span class="driver">Felipe Massa</span>
+                  <span class="team">Full Time Sports</span>
+                </div>
+                <div class="score">
+                  <span class="pts">187</span>
+                  <span class="gap">Líder</span>
+                </div>
+              </div>
+              <div class="standings-row">
+                <span class="pos">02</span>
+                <div class="info">
+                  <span class="driver">Átila Abreu</span>
+                  <span class="team">Crown Racing</span>
+                </div>
+                <div class="score">
+                  <span class="pts">164</span>
+                  <span class="gap">−23</span>
+                </div>
+              </div>
+              <div class="standings-row">
+                <span class="pos">03</span>
+                <div class="info">
+                  <span class="driver">Thiago Camilo</span>
+                  <span class="team">Ipiranga Racing</span>
+                </div>
+                <div class="score">
+                  <span class="pts">151</span>
+                  <span class="gap">−36</span>
+                </div>
+              </div>
+              <div class="standings-row">
+                <span class="pos">04</span>
+                <div class="info">
+                  <span class="driver">R. Maurício</span>
+                  <span class="team">Eurofarma RC</span>
+                </div>
+                <div class="score">
+                  <span class="pts">138</span>
+                  <span class="gap">−49</span>
+                </div>
+              </div>
+              <div class="standings-row">
+                <span class="pos">05</span>
+                <div class="info">
+                  <span class="driver">G. di Mauro</span>
+                  <span class="team">RKL Competições</span>
+                </div>
+                <div class="score">
+                  <span class="pts">122</span>
+                  <span class="gap">−65</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget reveal">
+          <div class="widget-header">
+            <div class="widget-title"><span class="ico">◆</span> Próximas etapas</div>
+          </div>
+          <div class="widget-body">
+            <div class="agenda">
+              <div class="agenda-row">
+                <div class="agenda-date"><span class="day">18</span><span class="mon">Mai</span></div>
+                <div class="agenda-info">
+                  <div class="race">Stock Car · Curitiba</div>
+                  <div class="circuit">Autódromo Internacional</div>
+                </div>
+                <svg class="agenda-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </div>
+              <div class="agenda-row">
+                <div class="agenda-date"><span class="day">01</span><span class="mon">Jun</span></div>
+                <div class="agenda-info">
+                  <div class="race">F-Inter · Goiânia</div>
+                  <div class="circuit">Autódromo Ayrton Senna</div>
+                </div>
+                <svg class="agenda-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </div>
+              <div class="agenda-row">
+                <div class="agenda-date"><span class="day">15</span><span class="mon">Jun</span></div>
+                <div class="agenda-info">
+                  <div class="race">Copa HB20 · Cascavel</div>
+                  <div class="circuit">Autódromo de Cascavel</div>
+                </div>
+                <svg class="agenda-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </div>
+              <div class="agenda-row">
+                <div class="agenda-date"><span class="day">29</span><span class="mon">Jun</span></div>
+                <div class="agenda-info">
+                  <div class="race">Endurance Brasil · Velocitta</div>
+                  <div class="circuit">Mogi Guaçu — SP</div>
+                </div>
+                <svg class="agenda-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget newsletter reveal">
+          <div class="widget-header">
+            <div class="widget-title">Pit Stop semanal</div>
+          </div>
+          <div class="widget-body">
+            <p>Receba a curadoria do automobilismo brasileiro toda sexta-feira, direto no seu e-mail.</p>
+            <input type="email" placeholder="seu@email.com" aria-label="E-mail">
+            <button>Inscrever-se</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand" aria-label="Carretera">
+          <svg class="brand-mark" viewBox="0 0 30 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon class="bar" points="0,26 7,0 13,0 6,26"/>
+            <polygon class="bar-2" points="11,26 18,0 22,0 15,26"/>
+            <polygon class="bar-3" points="20,26 27,0 30,0 23,26"/>
+          </svg>
+          <span class="brand-text">CARR<b>E</b>TERA</span>
+        </a>
+        <p>O portal premium do automobilismo brasileiro. Velocidade, tecnologia e bastidores em uma curadoria diária.</p>
+        <div class="socials">
+          <a class="icon-btn" href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="Spotify"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M7 10c3-1 7-1 10 1M8 13c2.5-1 5.5-1 8 1M9 16c2-.5 4-.5 6 .5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Editorias</h5>
+        <ul>
+          <li><a href="#">Pista</a></li>
+          <li><a href="#">Box</a></li>
+          <li><a href="#">Indústria</a></li>
+          <li><a href="#">Radar</a></li>
+          <li><a href="#">Galeria</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Categorias</h5>
+        <ul>
+          <li><a href="#">Stock Car Pro Series</a></li>
+          <li><a href="#">F-Inter</a></li>
+          <li><a href="#">Copa HB20</a></li>
+          <li><a href="#">Endurance Brasil</a></li>
+          <li><a href="#">Copa Clio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Carretera</h5>
+        <ul>
+          <li><a href="#">Sobre</a></li>
+          <li><a href="#">Time editorial</a></li>
+          <li><a href="#">Anuncie</a></li>
+          <li><a href="#">Contato</a></li>
+          <li><a href="#">Termos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 <strong>CARRETERA</strong> · Todos os direitos reservados</span>
+      <span>Edição #248 · São Paulo · Brasil</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header on scroll
+  const header = document.getElementById('header');
+  const onScroll = () => {
+    if (window.scrollY > 24) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  }
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Subtle parallax on hero
+  const heroImg = document.querySelector('.hero-img');
+  if (heroImg) {
+    window.addEventListener('scroll', () => {
+      const y = Math.min(window.scrollY, 600);
+      heroImg.style.transform = `translateY(${y * 0.18}px) scale(${1.04 + y * 0.0001})`;
+    }, { passive: true });
+  }
+</script>
+
+</body>
+</html>
